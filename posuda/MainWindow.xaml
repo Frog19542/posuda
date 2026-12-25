@@ -1,0 +1,67 @@
+﻿<Window x:Class="posuda.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:posuda"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition />
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="filtr" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <ComboBox  Grid.Column="1" x:Name="cmbFiltr" />
+            <Button  Grid.Column="2" Content="filtr" Click="btnFiltr_Click"/>
+            <Button  Grid.Column="3" Content="All" Click="btnAll_Click"/>
+            <GroupBox  Grid.Column="4" Header="sort">
+                <StackPanel Orientation="Horizontal">
+                    <ListBox x:Name="lstBox">
+                        <ListBoxItem Content="CategoryName" Tag="CategoryName" />
+                        <ListBoxItem Content="DishName" Tag="DishName" />
+                        <ListBoxItem Content="ManufacturerName" Tag="ManufacturerName" />
+                    </ListBox>
+                    <StackPanel>
+                        <RadioButton x:Name="rbAsc" Content="Asc" Checked="rbAsc_Checked"/>
+                        <RadioButton x:Name="rbDesc" Content="Desc" Checked="rbAsc_Checked"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="search"  Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <TextBox x:Name="tbSearch" Grid.Column="1"/>
+            <Button Content="serch" Grid.Column="2" Click="btnSerch_Click"/>
+        </Grid>
+
+        <DataGrid Grid.Row="2" x:Name="dgOrder" AutoGenerateColumns="False" IsReadOnly="True" LoadingRow="dgOrder_LoadingRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Article" Binding="{Binding Article}"/>
+                <DataGridTextColumn Header="DishName" Binding="{Binding DishName}"/>
+                <DataGridTextColumn Header="Price" Binding="{Binding Price}"/>
+                <DataGridTextColumn Header="StockQuantity" Binding="{Binding StockQuantity}"/>
+                <DataGridTextColumn Header="CategoryName" Binding="{Binding CategoryName}"/>
+                <DataGridTextColumn Header="ManufacturerName" Binding="{Binding ManufacturerName}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
